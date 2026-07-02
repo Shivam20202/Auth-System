@@ -3,7 +3,6 @@
 A simple Role-Based Authentication System built using the MERN stack with JWT authentication.
 
 **DEPLOYED LINK**: https://auth-frontend-psi-sandy.vercel.app/
-**GitHub LINK**: https://github.com/Shivam20202/Auth-System
 
 ## Features
 
