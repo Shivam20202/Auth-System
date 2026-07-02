@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../AuthContext";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -27,10 +29,7 @@ function Login() {
     setError("");
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/login",
-        formData,
-      );
+      const res = await axios.post(`${API}/api/auth/login`, formData);
 
       login(res.data.user, res.data.token);
 
@@ -84,14 +83,14 @@ function Login() {
             />
           </div>
 
-          <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold">
+          <button className="w-full bg-blue-600 hover:bg-blue-700 cursor-pointer text-white py-3 rounded-lg font-semibold">
             Login
           </button>
         </form>
 
         <p className="text-center mt-6">
           Don't have an account?{" "}
-          <Link to="/register" className="text-blue-600 font-semibold">
+          <Link to="/register" className="text-blue-600 font-semibold cursor-pointer">
             Register
           </Link>
         </p>

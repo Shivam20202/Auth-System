@@ -23,7 +23,7 @@ function Navbar() {
 
         <button
           onClick={handleLogout}
-          className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded"
+          className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded cursor-pointer"
         >
           Logout
         </button>

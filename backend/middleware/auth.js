@@ -5,20 +5,19 @@ const protect = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
-    // Check Authorization Header
+   
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         message: "Access Denied. No Token Provided",
       });
     }
 
-    // Extract Token
+   
     const token = authHeader.split(" ")[1];
 
-    // Verify Token
+ 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Save User Data
     req.user = decoded;
 
     next();

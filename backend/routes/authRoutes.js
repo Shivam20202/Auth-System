@@ -11,14 +11,14 @@ router.post("/register", async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
 
-    // Validation
+    
     if (!name || !email || !password || !role) {
       return res.status(400).json({
         message: "All fields are required",
       });
     }
 
-    // Check existing user
+   
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -27,7 +27,7 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    // Hash password
+    
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create user
@@ -49,21 +49,20 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// ==========================
-// Login
-// ==========================
+//Login User
+
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validate Input
+    
     if (!email || !password) {
       return res.status(400).json({
         message: "Email and Password are required",
       });
     }
 
-    // Find User
+    
     const user = await User.findOne({
       email: email.trim(),
     });
@@ -74,7 +73,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    // Compare Password
+    
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
@@ -95,7 +94,7 @@ router.post("/login", async (req, res) => {
       }
     );
 
-    // Success Response
+    
     res.status(200).json({
       message: "Login Successful",
       token,
@@ -116,9 +115,9 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// ==========================
+
 // User Dashboard
-// ==========================
+
 router.get(
   "/user",
   protect,
@@ -131,9 +130,9 @@ router.get(
   }
 );
 
-// ==========================
+
 // Manager Dashboard
-// ==========================
+
 router.get(
   "/manager",
   protect,
@@ -146,9 +145,8 @@ router.get(
   }
 );
 
-// ==========================
 // Admin Dashboard
-// ==========================
+
 router.get(
   "/admin",
   protect,

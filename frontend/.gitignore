@@ -33,3 +33,4 @@ coverage/
 # build files
 dist/
 build/
+.vercel

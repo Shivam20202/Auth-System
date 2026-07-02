@@ -11,11 +11,11 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   return (
     <Routes>
-      {/* Public Routes */}
+     
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* User Dashboard */}
+    
       <Route
         path="/user"
         element={
@@ -25,7 +25,7 @@ function App() {
         }
       />
 
-      {/* Manager Dashboard */}
+     
       <Route
         path="/manager"
         element={
@@ -35,7 +35,7 @@ function App() {
         }
       />
 
-      {/* Admin Dashboard */}
+    
       <Route
         path="/admin"
         element={

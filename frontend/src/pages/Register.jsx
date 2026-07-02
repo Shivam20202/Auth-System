@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Register() {
   const navigate = useNavigate();
 
@@ -29,10 +31,7 @@ function Register() {
     setSuccess("");
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        formData
-      );
+      const res = await axios.post(`${API}/api/auth/register`, formData);
 
       setSuccess(res.data.message);
 
@@ -104,7 +103,7 @@ function Register() {
             <option>Admin</option>
           </select>
 
-          <button className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+          <button className="w-full bg-blue-600 text-white py-3 cursor-pointer rounded-lg hover:bg-blue-700">
             Register
           </button>
 
